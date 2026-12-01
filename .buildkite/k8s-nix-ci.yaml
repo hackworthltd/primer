@@ -16,7 +16,7 @@ steps:
       - hackworthltd/nix#v2.4.0:
           expr: ".#x86_64-linux-ci"
           use-nix-build: "true"
-          nix-build-opts: --print-build-logs --no-update-lock-file --max-jobs 0 --eval-store auto --store ssh-ng://remote-builder@remote-builders.nix-daemon.svc.cluster.local?ssh-key=/etc/secrets/ssh/remote-builder-ssh-key
+          nix-build-opts: --print-build-logs --no-update-lock-file --max-jobs 0 --eval-store auto --store ssh-ng://nix-untrusted@remote-builders.nix-daemon.svc.cluster.local:2223?ssh-key=/etc/secrets/ssh/nix-untrusted-ssh-key
           attr-prefix: ".#x86_64-linux-ci."
           nix-eval-jobs-args: --workers 4 --max-memory-size 4GiB --flake
           kubernetes-pod-template: nix-ci-template
